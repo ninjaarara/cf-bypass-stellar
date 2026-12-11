@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: cf-bypass-stellar
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 8191
+    autoDeploy: true
