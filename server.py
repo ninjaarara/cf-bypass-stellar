@@ -78,6 +78,13 @@ def create_driver():
     options.add_argument('--disable-features=IsolateOrigins,site-per-process')
     options.add_argument('--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36')
     
+    # Add Chrome flags from env var for memory optimization
+    import os
+    chrome_flags = os.environ.get('CHROME_FLAGS', '')
+    for flag in chrome_flags.split():
+        if flag:
+            options.add_argument(flag)
+    
     prefs = {
         "profile.managed_default_content_settings.images": 2,
         "profile.default_content_setting_values.notifications": 2

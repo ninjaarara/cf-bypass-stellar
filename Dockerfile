@@ -55,5 +55,9 @@ EXPOSE 8191
 HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
     CMD curl -f http://localhost:8191/health || exit 1
 
+# Chrome memory optimization env vars
+ENV CHROME_FLAGS="--disable-dev-shm-usage --disable-gpu --no-sandbox --single-process --disable-extensions --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-features=TranslateUI,BlinkGenPropertyTrees --no-first-run --no-default-browser-check --disable-infobars --mute-audio --memory-pressure-off --max_old_space_size=512"
+ENV PYTHONUNBUFFERED=1
+
 # Run the server
 CMD ["python", "server.py"]
