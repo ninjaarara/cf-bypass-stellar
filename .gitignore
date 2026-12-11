@@ -27,3 +27,5 @@ Thumbs.db
 # Output
 *.json
 !package.json
+!railway.json
+!render.yaml
